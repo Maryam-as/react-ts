@@ -1,10 +1,13 @@
-function Todos() {
+import { FC } from "react";
+
+const Todos: FC<{ todos: string[] }> = (props) => {
   return (
     <ul>
-      <li>Learn React</li>
-      <li>Learn TypeScript</li>
+      {props.todos.map((todo) => (
+        <li key={todo}>{todo}</li>
+      ))}
     </ul>
   );
-}
+};
 
 export default Todos;
