@@ -10,9 +10,11 @@ function App() {
   // This approach makes it easier to manage todo data throughout the app.
   const todos = [new Todo("Learn React"), new Todo("Learn TypeScript")];
 
+  const addTodoHandler = (todoText: string) => {};
+
   return (
     <>
-      <NewTodo />
+      <NewTodo onAddTodo={addTodoHandler} />
       <Todos todos={todos} />
     </>
   );
