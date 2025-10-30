@@ -1,6 +1,7 @@
 import { FC } from "react";
 
 import Todo from "../models/todo";
+import TodoItem from "./TodoItem";
 
 // The Todos component receives an array of Todo objects as props.
 // Here, we use the Todo class both as a constructor (to create Todo instances elsewhere)
@@ -12,7 +13,7 @@ const Todos: FC<{ todos: Todo[] }> = (props) => {
   return (
     <ul>
       {props.todos.map((todo) => (
-        <li key={todo.id}>{todo.text}</li>
+        <TodoItem key={todo.id} text={todo.text} />
       ))}
     </ul>
   );
