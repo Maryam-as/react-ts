@@ -1,10 +1,18 @@
 import { FC } from "react";
 
-const Todos: FC<{ todos: string[] }> = (props) => {
+import Todo from "../models/todo";
+
+// The Todos component receives an array of Todo objects as props.
+// Here, we use the Todo class both as a constructor (to create Todo instances elsewhere)
+// and as a type annotation (Todo[]) to describe the expected shape of each todo.
+// In TypeScript, classes can serve a dual role — they act as runtime values (for instantiation)
+// and as compile-time types (for static type checking). This lets us maintain strong typing
+// and ensure that each todo passed into the component has the correct structure.
+const Todos: FC<{ todos: Todo[] }> = (props) => {
   return (
     <ul>
       {props.todos.map((todo) => (
-        <li key={todo}>{todo}</li>
+        <li key={todo.id}>{todo.text}</li>
       ))}
     </ul>
   );
