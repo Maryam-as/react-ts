@@ -2,12 +2,13 @@ import { createContext, useState } from "react";
 
 import Todo from "../models/todo";
 
-export const TodosContext = createContext<{
-  // type annotiations
+type TodosContextObj = {
   items: Todo[];
   addTodo: (text: string) => void;
   removeTodo: (id: string) => void;
-}>({
+};
+
+export const TodosContext = createContext<TodosContextObj>({
   items: [],
   addTodo: () => {},
   removeTodo: (id: string) => {},
@@ -30,7 +31,7 @@ const TodosContextProvider: React.FC = (props) => {
     });
   };
 
-  const contextValue = {
+  const contextValue: TodosContextObj = {
     items: todos,
     addTodo,
     removeTodo,
