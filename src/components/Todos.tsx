@@ -1,8 +1,8 @@
-import { FC } from "react";
+import { FC, useContext } from "react";
 
-import Todo from "../models/todo";
 import TodoItem from "./TodoItem";
 import classes from "./Todos.module.css";
+import { TodosContext } from "../store/todos-context";
 
 // The Todos component receives an array of Todo objects as props.
 // Here, we use the Todo class both as a constructor (to create Todo instances elsewhere)
@@ -10,16 +10,16 @@ import classes from "./Todos.module.css";
 // In TypeScript, classes can serve a dual role — they act as runtime values (for instantiation)
 // and as compile-time types (for static type checking). This lets us maintain strong typing
 // and ensure that each todo passed into the component has the correct structure.
-const Todos: FC<{ todos: Todo[]; onRemoveTodo: (id: string) => void }> = (
-  props
-) => {
+const Todos: FC = () => {
+  const { items, removeTodo } = useContext(TodosContext);
+
   return (
     <ul className={classes.todos}>
-      {props.todos.map((todo) => (
+      {items.map((item) => (
         <TodoItem
-          key={todo.id}
-          text={todo.text}
-          onRemove={props.onRemoveTodo.bind(null, todo.id)}
+          key={item.id}
+          text={item.text}
+          onRemove={removeTodo.bind(null, item.id)}
         />
       ))}
     </ul>
