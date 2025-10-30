@@ -1,6 +1,6 @@
 import { useRef } from "react";
 
-const NewTodo = () => {
+const NewTodo: React.FC<{ onAddTodo: (text: string) => void }> = (props) => {
   // In TypeScript, we must provide a type argument to useRef to specify what kind of element
   // the ref will point to — in this case, an HTMLInputElement. The initial value is set to null,
   // because the ref doesn't point to any element until the input is rendered.
@@ -25,6 +25,8 @@ const NewTodo = () => {
       // Throw an error
       return;
     }
+
+    props.onAddTodo(enteredText);
   };
 
   return (
