@@ -1,3 +1,4 @@
+import NewTodo from "./components/NewTodo";
 import Todos from "./components/Todos";
 import Todo from "./models/todo";
 
@@ -9,7 +10,12 @@ function App() {
   // This approach makes it easier to manage todo data throughout the app.
   const todos = [new Todo("Learn React"), new Todo("Learn TypeScript")];
 
-  return <Todos todos={todos} />;
+  return (
+    <>
+      <NewTodo />
+      <Todos todos={todos} />
+    </>
+  );
 }
 
 export default App;
