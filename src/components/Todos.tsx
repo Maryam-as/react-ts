@@ -10,11 +10,17 @@ import classes from "./Todos.module.css";
 // In TypeScript, classes can serve a dual role — they act as runtime values (for instantiation)
 // and as compile-time types (for static type checking). This lets us maintain strong typing
 // and ensure that each todo passed into the component has the correct structure.
-const Todos: FC<{ todos: Todo[] }> = (props) => {
+const Todos: FC<{ todos: Todo[]; onRemoveTodo: (id: string) => void }> = (
+  props
+) => {
   return (
     <ul className={classes.todos}>
       {props.todos.map((todo) => (
-        <TodoItem key={todo.id} text={todo.text} />
+        <TodoItem
+          key={todo.id}
+          text={todo.text}
+          onRemove={props.onRemoveTodo.bind(null, todo.id)}
+        />
       ))}
     </ul>
   );
