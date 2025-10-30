@@ -1,5 +1,7 @@
 import { useRef } from "react";
 
+import classes from "./NewTodo.module.css";
+
 const NewTodo: React.FC<{ onAddTodo: (text: string) => void }> = (props) => {
   // In TypeScript, we must provide a type argument to useRef to specify what kind of element
   // the ref will point to — in this case, an HTMLInputElement. The initial value is set to null,
@@ -30,7 +32,7 @@ const NewTodo: React.FC<{ onAddTodo: (text: string) => void }> = (props) => {
   };
 
   return (
-    <form onSubmit={submitHandler}>
+    <form className={classes.form} onSubmit={submitHandler}>
       <label htmlFor="text">Todo text</label>
       <input ref={todoTextInputRef} type="text" id="text" name="text" />
       <button>Add Todo</button>
