@@ -1,8 +1,11 @@
-import { useRef } from "react";
+import { useContext, useRef } from "react";
 
 import classes from "./NewTodo.module.css";
+import { TodosContext } from "../store/todos-context";
 
-const NewTodo: React.FC<{ onAddTodo: (text: string) => void }> = (props) => {
+const NewTodo: React.FC = () => {
+  const { addTodo } = useContext(TodosContext);
+
   // In TypeScript, we must provide a type argument to useRef to specify what kind of element
   // the ref will point to — in this case, an HTMLInputElement. The initial value is set to null,
   // because the ref doesn't point to any element until the input is rendered.
@@ -28,7 +31,7 @@ const NewTodo: React.FC<{ onAddTodo: (text: string) => void }> = (props) => {
       return;
     }
 
-    props.onAddTodo(enteredText);
+    addTodo(enteredText);
   };
 
   return (
